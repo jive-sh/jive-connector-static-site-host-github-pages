@@ -2,7 +2,7 @@
   "$schema": "./package.schema.json",
   "license": "MIT",
   "name": "jive-connector-static-site-host-github-pages",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "GitHub Pages as a Jive static site host: the site resource type's system code, which a GitHub connector's Convex component exposes. It writes a site's gh-pages branch itself, so no deploy job holds a push credential.",
   "type": "module",
   "peerDependencies": {
@@ -12,8 +12,8 @@
   },
   "dependencies": {
     "fflate": "0.8.3",
-    "jive-abstract-connector": "^0.5.1",
-    "jive-abstract-connector-static-site-host": "^0.1.0",
+    "jive-abstract-connector": "^0.5.2",
+    "jive-abstract-connector-static-site-host": "^0.1.2",
     "modern-tar": "0.8.7"
   },
   "devDependencies": {

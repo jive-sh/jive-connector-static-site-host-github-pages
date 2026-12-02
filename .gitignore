@@ -3,3 +3,6 @@ dist
 .DS_Store
 package.schema.json
 .scratch
+.convex
+.env.local
+example/convex/_generated

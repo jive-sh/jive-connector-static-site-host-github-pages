@@ -1,5 +1,7 @@
 # jive-connector-static-site-host-github-pages
 
+Install the Convex component from `jive-connector-static-site-host-github-pages/convex.config.js`. The GitHub Pages connector declares a server-side device sign-in and holds its own sealed authorization. The existing `githubPagesSites` library export is still available.
+
 GitHub Pages as a [Jive](https://github.com/jive-sh/jive) static site host: the code of the `site` resource type that
 [jive-abstract-connector-static-site-host](https://github.com/jive-sh/jive-abstract-connector-static-site-host) declares.
 It publishes a site by writing the repository's `gh-pages` branch through GitHub's API, so a deploy job hands over the

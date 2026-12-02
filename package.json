@@ -2,8 +2,8 @@
   "$schema": "./package.schema.json",
   "license": "MIT",
   "name": "jive-connector-static-site-host-github-pages",
-  "version": "0.1.1",
-  "description": "GitHub Pages as a Jive static site host: the site resource type's system code, which a GitHub connector's Convex component exposes. It writes a site's gh-pages branch itself, so no deploy job holds a push credential.",
+  "version": "0.2.0",
+  "description": "The GitHub Pages connector for the Jive static-site-host provider. A Convex component seals its GitHub sign-in and publishes sites without giving a job a push credential.",
   "type": "module",
   "peerDependencies": {
     "convex": "^1.48.0",
@@ -12,32 +12,45 @@
   },
   "dependencies": {
     "fflate": "0.8.3",
-    "jive-abstract-connector": "^0.5.2",
-    "jive-abstract-connector-static-site-host": "^0.1.2",
-    "modern-tar": "0.8.7"
+    "jive-abstract-connector": "0.8.1",
+    "jive-abstract-connector-static-site-host": "0.1.4",
+    "modern-tar": "0.8.7",
+    "jive-connector-git-host-github": "0.3.1"
   },
   "devDependencies": {
     "@types/bun": "^1.3.14",
-    "convex": "^1.48.0",
-    "effect": "^4.0.0",
-    "jive-abstract-library": "0.17.0",
-    "typescript": "^5.9.3"
+    "convex": "1.51.0",
+    "effect": "4.1.7",
+    "typescript": "^5.9.3",
+    "jive-abstract-library": "0.17.0"
   },
   "scripts": {
-    "jive:cicd:get-config": "jive-library cicd get-config",
-    "jive:cicd:build": "jive-library cicd build",
-    "jive:cicd:audit": "tsc --noEmit -p tsconfig.json && bun test",
-    "jive:cicd:deploy:plan": "jive-library cicd deploy-plan",
-    "jive:cicd:upload-artifacts": "jive-library cicd upload-artifacts",
-    "jive:cicd:deploy": "jive-library cicd deploy"
+    "jive:cicd:get-config": "jive-connector-static-site-host cicd get-config",
+    "jive:cicd:build": "jive-connector-static-site-host cicd build",
+    "jive:cicd:audit": "jive-connector-static-site-host cicd audit && bun test",
+    "jive:cicd:deploy:plan": "jive-connector-static-site-host cicd deploy-plan",
+    "jive:cicd:upload-artifacts": "jive-connector-static-site-host cicd upload-artifacts",
+    "jive:cicd:deploy": "jive-connector-static-site-host cicd deploy",
+    "codegen": "jive-connector-static-site-host codegen",
+    "dev": "jive-connector-static-site-host dev"
   },
   "jive": {
     "cicd": {
-      "deploy": { "verb": "Publish Tag", "branches": { "main": ["latest"] }, "previews": false, "sequentially": true },
+      "deploy": {
+        "verb": "Publish Tag",
+        "branches": {
+          "main": [
+            "latest"
+          ]
+        },
+        "previews": false,
+        "sequentially": true
+      },
       "runsOnPullRequests": true,
       "runsOn": "ubuntu-latest",
-      "requiredSecrets": ["NPM_TOKEN"]
-    },
-    "library": { "daemons": [], "copy": ["README.md"], "provisionWithJive": null }
+      "requiredSecrets": [
+        "NPM_TOKEN"
+      ]
+    }
   }
 }

@@ -167,6 +167,13 @@ export type ComponentApi<Name extends string | undefined = string | undefined> =
       >;
     };
     deviceSignIn: {
+      diagnostics: FunctionReference<
+        "query",
+        "internal",
+        { organization: string },
+        any,
+        Name
+      >;
       poll: FunctionReference<
         "action",
         "internal",

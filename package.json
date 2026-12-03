@@ -2,7 +2,7 @@
   "$schema": "./package.schema.json",
   "license": "MIT",
   "name": "jive-connector-static-site-host-github-pages",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "The GitHub Pages connector for the Jive static-site-host provider. A Convex component seals its GitHub sign-in and publishes sites without giving a job a push credential.",
   "type": "module",
   "peerDependencies": {
@@ -12,10 +12,10 @@
   },
   "dependencies": {
     "fflate": "0.8.3",
-    "jive-abstract-connector": "0.8.1",
+    "jive-abstract-connector": "0.8.3",
     "jive-abstract-connector-static-site-host": "0.1.4",
     "modern-tar": "0.8.7",
-    "jive-connector-git-host-github": "0.3.1"
+    "jive-connector-git-host-github": "0.3.4"
   },
   "devDependencies": {
     "@types/bun": "^1.3.14",
